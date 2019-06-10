@@ -1,4 +1,4 @@
-This wiki page describes the installation of the Sigma Hunting App for Splunk. In order to be able to dynamically update the Sigma rules, a few packages are necessary. The Sigma Hunting App use the [Sigma tool](https://github.com/Neo23x0/sigma) and [Sigma2SplunkAlert](https://github.com/P4T12ICK/Sigma2SplunkAlert). That's why, the Sigma Hunting App needs the necessary packages for Sigma and Sigma2SplunkAlert.
+This wiki page describes the installation of the Sigma Hunting App for Splunk. In order to be able to dynamically update the Sigma rules, a few packages are necessary. The Sigma Hunting App use the [Sigma tool](https://github.com/Neo23x0/sigma) and [Sigma2SplunkAlert](https://github.com/P4T12ICK/Sigma2SplunkAlert). That's why, the Sigma Hunting App needs the necessary packages for Sigma and Sigma2SplunkAlert. The Installation of the Packages are described in the next section. Subsequently, the installation of the Splunk App is described.
 
 ## Installation Packages
 The following packages are needed for the Sigma Hunting App:
@@ -30,3 +30,24 @@ sigmac --help
 ```
 
 ## Installation Splunk App
+The Installation of the Splunk App contains several steps:
+- Installation of the Sigma Hunting Whitelist App
+- Installation of the Sigma Hunting App
+- Change of the Sigma Configuration
+- Change of the Hunting Index (optional)
+
+### Installation of the Sigma Hunting Whitelist App
+
+
+### Installation of the Sigma Hunting App
+
+
+### Change of the Sigma Configuration
+
+
+### Change of the Hunting Index (optional)
+
+
+
+
+
