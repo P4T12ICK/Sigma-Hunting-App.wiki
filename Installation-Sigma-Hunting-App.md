@@ -31,16 +31,22 @@ sigmac --help
 
 ## Installation Splunk App
 The Installation of the Splunk App contains several steps:
+- Installation of additional Splunk Visualization Apps
 - Installation of the Sigma Hunting Whitelist App
 - Installation of the Sigma Hunting App
 - Change of the Sigma Configuration
 - Change of the Hunting Index (optional)
 
-### Installation of the Sigma Hunting Whitelist App
+### Installation of additional Splunk Visualization Apps
+The Sigma Hunting App uses additional visualizations. Please install and download the following Splunk App from Splunkbase:
+- [Network Topology - Custom Visualization](https://splunkbase.splunk.com/app/3762/)
+- [Timeline - Custom Visualization](https://splunkbase.splunk.com/app/3120/)
 
+### Installation of the Sigma Hunting Whitelist App
+The Sigma Hunting Whitelist App contains all whitelist as lookups in order to tune the detection rules in your Splunk environment. The Sigma Hunting Whitelist App is provided as a .spl file, which can easily installed over the **_Manage Apps / Install app from file_**. 
 
 ### Installation of the Sigma Hunting App
-
+The Sigma Hunting App is provided as a .spl file, which can easily installed over the **_Manage Apps / Install app from file_**. After installation, a reboot of Splunk is necessary. 
 
 ### Change of the Sigma Configuration
 
