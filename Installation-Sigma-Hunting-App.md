@@ -34,8 +34,10 @@ The Installation of the Splunk App contains several steps:
 - Installation of additional Splunk Visualization Apps
 - Installation of the Sigma Hunting Whitelist App
 - Installation of the Sigma Hunting App
+- Configuration of the Sigma Hunting App
 - Change of the Sigma Configuration
-- Change of the Hunting Index (optional)
+- Change of the Threat Hunting Index (optional)
+- Change of the Firewall Macro
 
 ### Installation of additional Splunk Visualization Apps
 The Sigma Hunting App uses additional visualizations. Please install and download the following Splunk App from Splunkbase:
@@ -50,15 +52,14 @@ The Sigma Hunting App is provided as a .spl file, which can easily installed ove
 
 ### Configuration of the Sigma Hunting App
 After the Splunk reboot was performed, you can configure the Sigma Hunting App by navigate to **_Manage Apps_** and then click on **_Set Up_**. There exist two values, which can be changed:
-- Repository: The url for your git repository, which you want to use to retrieve your detection rules. The provided url needs to be the same as after a git clone command, e.g. https://... for a public repository and git@github... for a private repository. Don't forget to configure ssh keys for a private repository.
-- Folder: Keep this value empty, if you want to use all Sigma detection rules in a repository. If you want to specify a specific subfolder, you can specify the path to the subfolder including the name of the repository, e.g for the repository Sigma-Rule-Repository, a specific folder is Sigma-Rule-Repository/detection-rules/Windows.
+- **Repository:** The url for your git repository, which you want to use to retrieve your detection rules. The provided url needs to be the same as after a git clone command, e.g. https://... for a public repository and git@github... for a private repository. Don't forget to configure ssh keys for a private repository.
+- **Folder:** Keep this value empty, if you want to use all Sigma detection rules in a repository. If you want to specify a specific subfolder, you can specify the path to the subfolder including the name of the repository, e.g for the repository Sigma-Rule-Repository, a specific folder is Sigma-Rule-Repository/detection-rules/windows.
 
 ### Change of the Sigma Configuration
+The Sigma converter uses a specific Sigma configuration to convert a Sigma rule into a Splunk search. More infos about Sigma can be found [here](https://github.com/Neo23x0/sigma). The Sigma converter is located in **_.../etc/apps/sigma-hunting-app/Sigma2SplunkAlert/sigma_config/splunk-all.yml_**. Adapt this file to your needs, if necessary. 
 
+### Change of the Threat Hunting Index (optional)
+The result of the detection rules are written to the threat-hunting index by default. This index can be changed, if necessary. In order to change it, the macros.conf in the default folder of the sigma_hunting_app needs to be changed. The entry threat-hunting-index needs to be changed to your desired index. Additionally, the index name needs to be change in a configuration file under **_.../etc/apps/sigma-hunting-app/Sigma2SplunkAlert/config/config_report.yml_**. The name of the new index needs to be changed behind the key name in the config_report.yml file.
 
-### Change of the Hunting Index (optional)
-
-
-
-
-
+### Change of the Firewall Macro
+The Sigma Hunting App contains a lateral movement investigation dashboard. This dashboard uses information in the firewall index to detect lateral movement. The entry firewall-index in **_.../etc/apps/sigma-hunting-app/default/macros.conf_** needs to be adapted to your environment. 
