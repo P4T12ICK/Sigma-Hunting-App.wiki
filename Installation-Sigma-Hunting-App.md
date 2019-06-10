@@ -48,6 +48,11 @@ The Sigma Hunting Whitelist App contains all whitelist as lookups in order to tu
 ### Installation of the Sigma Hunting App
 The Sigma Hunting App is provided as a .spl file, which can easily installed over the **_Manage Apps / Install app from file_**. After installation, a reboot of Splunk is necessary. 
 
+### Configuration of the Sigma Hunting App
+After the Splunk reboot was performed, you can configure the Sigma Hunting App by navigate to **_Manage Apps_** and then click on **_Set Up_**. There exist two values, which can be changed:
+- Repository: The url for your git repository, which you want to use to retrieve your detection rules. The provided url needs to be the same as after a git clone command, e.g. https://... for a public repository and git@github... for a private repository. Don't forget to configure ssh keys for a private repository.
+- Folder: Keep this value empty, if you want to use all Sigma detection rules in a repository. If you want to specify a specific subfolder, you can specify the path to the subfolder including the name of the repository, e.g for the repository Sigma-Rule-Repository, a specific folder is Sigma-Rule-Repository/detection-rules/Windows.
+
 ### Change of the Sigma Configuration
 
 
