@@ -36,11 +36,9 @@ The Installation of the Splunk App contains several steps:
 - Configuration of the Sigma Hunting App
 - Change of the Sigma Configuration
 - Change of the Threat Hunting Index (optional)
-- Change of the Firewall Macro
 
 ### Installation of additional Splunk Visualization Apps
 The Sigma Hunting App uses additional visualizations. Please install and download the following Splunk App from Splunkbase:
-- [Network Topology - Custom Visualization](https://splunkbase.splunk.com/app/3762/)
 - [Timeline - Custom Visualization](https://splunkbase.splunk.com/app/3120/)
 
 
@@ -57,6 +55,3 @@ The Sigma converter uses a specific Sigma configuration to convert a Sigma rule 
 
 ### Change of the Threat Hunting Index (optional)
 The result of the detection rules are written to the threat-hunting index by default. This index can be changed, if necessary. In order to change it, the macros.conf in the default folder of the sigma_hunting_app needs to be changed. The entry threat-hunting-index needs to be changed to your desired index. Additionally, the index name needs to be change in a configuration file under **_.../etc/apps/sigma-hunting-app/Sigma2SplunkAlert/config/config_report.yml_**. The name of the new index needs to be changed behind the key name in the config_report.yml file.
-
-### Change of the Firewall Macro
-The Sigma Hunting App contains a lateral movement investigation dashboard. This dashboard uses information in the firewall index to detect lateral movement. The entry firewall-index in **_.../etc/apps/sigma-hunting-app/default/macros.conf_** needs to be adapted to your environment. 
